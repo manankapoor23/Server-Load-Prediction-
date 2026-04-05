@@ -35,14 +35,12 @@ def predict(data: dict):
 
 @app.post("/simulate")
 def simulate(data: dict):
-    """Take a few slider values and auto-compute all 38 features."""
     cpu = data.get("CPU_Utilization_%", 50)
     temp = data.get("CPU1_Temp_C", 45)
     power = data.get("System_Power_W", 250)
     fan = data.get("Avg_Fan_Speed_RPM", 3500)
     hour = data.get("hour", 12)
 
-    # Auto-derive realistic features
     row = {
         "CPU_Utilization_%": cpu,
         "Memory_Utilization_%": 30 + cpu * 0.35 + np.random.normal(0, 2),
@@ -59,7 +57,6 @@ def simulate(data: dict):
         "day_of_week": 2,
     }
 
-    # Generate lag features (simulate gradual trend toward current value)
     for base, val in [("CPU_Utilization_%", cpu), ("CPU1_Temp_C", temp),
                       ("CPU2_Temp_C", row["CPU2_Temp_C"]),
                       ("System_Power_W", power), ("Avg_Fan_Speed_RPM", fan)]:

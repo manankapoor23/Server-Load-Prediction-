@@ -8,28 +8,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* ==========================================================================
-           1. DESIGN SYSTEM & VARIABLES
-           ========================================================================== */
         :root {
-            /* Deep, dimensional dark theme */
             --bg-base: #030712; 
             --bg-panel: rgba(17, 24, 39, 0.6);
             --bg-panel-hover: rgba(31, 41, 55, 0.7);
-            
-            /* Borders & Glassmorphism */
             --border-glass: rgba(255, 255, 255, 0.08);
             --border-glass-hover: rgba(255, 255, 255, 0.15);
             --glass-blur: blur(16px);
             --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
-            
-            /* Typography */
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --text-subtle: #64748b;
             --font-stack: 'Inter', system-ui, -apple-system, sans-serif;
-            
-            /* Accents & Status */
             --accent-blue: #3b82f6;
             --accent-blue-glow: rgba(59, 130, 246, 0.5);
             --accent-hover: #2563eb;
@@ -39,12 +29,7 @@
             --status-safe-glow: rgba(16, 185, 129, 0.2);
             --status-critical-glow: rgba(239, 68, 68, 0.2);
         }
-
-        /* ==========================================================================
-           2. GLOBAL RESETS & BACKGROUND
-           ========================================================================== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
         body {
             font-family: var(--font-stack);
             background-color: var(--bg-base);
@@ -54,8 +39,6 @@
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
-            
-            /* Futuristic Grid & Ambient Glow Background */
             background-image: 
                 radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15), transparent 50%),
                 linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
@@ -63,10 +46,6 @@
             background-size: 100% 100%, 32px 32px, 32px 32px;
             background-attachment: fixed;
         }
-
-        /* ==========================================================================
-           3. TOP NAVIGATION (HEADER)
-           ========================================================================== */
         .header {
             position: sticky;
             top: 0;
@@ -80,13 +59,11 @@
             justify-content: space-between;
             align-items: center;
         }
-
         .brand {
             display: flex;
             align-items: center;
             gap: 0.75rem;
         }
-
         .live-dot {
             width: 8px;
             height: 8px;
@@ -95,25 +72,21 @@
             box-shadow: 0 0 12px var(--status-safe);
             animation: pulse 2s infinite;
         }
-
         .brand-name {
             font-size: 1.1rem;
             font-weight: 700;
             letter-spacing: -0.02em;
             color: #fff;
         }
-
         .header-title {
             color: var(--text-muted);
             font-size: 0.9rem;
             font-weight: 500;
             display: none;
         }
-
         @media (min-width: 768px) {
             .header-title { display: block; }
         }
-
         .badge {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--border-glass);
@@ -124,19 +97,11 @@
             color: var(--text-muted);
             letter-spacing: 0.05em;
         }
-
-        /* ==========================================================================
-           4. LAYOUT & TABS (SEGMENTED CONTROL)
-           ========================================================================== */
         .container { 
             max-width: 960px; 
             margin: 2.5rem auto; 
             padding: 0 1.5rem; 
         }
-
-        /* ==========================================================================
-           5. RESULT BANNER (PREDICTION DISPLAY)
-           ========================================================================== */
         .result-banner {
             display: none; 
             background: var(--bg-panel);
@@ -152,8 +117,6 @@
             position: relative;
             overflow: hidden;
         }
-
-        /* Soft background glows based on status */
         .result-banner::before {
             content: '';
             position: absolute;
@@ -165,10 +128,7 @@
         }
         .result-banner.safe { --glow-color: var(--status-safe); border-top: 1px solid rgba(16, 185, 129, 0.4); }
         .result-banner.warning { --glow-color: var(--status-critical); border-top: 1px solid rgba(239, 68, 68, 0.4); }
-        
         .result-content { position: relative; z-index: 1; }
-
-        /* Enhanced Premium Gauge */
         .gauge-wrap { display: flex; justify-content: center; margin-bottom: 0.5rem; }
         .gauge { width: 180px; height: 90px; position: relative; }
         .gauge svg { width: 100%; height: 100%; overflow: visible; }
@@ -180,7 +140,6 @@
             filter: drop-shadow(0 0 6px currentColor);
             transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.6s ease; 
         }
-
         .confidence-label {
             font-size: 0.75rem;
             text-transform: uppercase;
@@ -189,7 +148,6 @@
             margin-bottom: 0.25rem;
             font-weight: 600;
         }
-
         .prob { 
             font-size: 3.5rem; 
             font-weight: 700; 
@@ -200,7 +158,6 @@
             -webkit-text-fill-color: transparent;
             margin-bottom: 0.5rem;
         }
-
         .label { 
             display: inline-block;
             padding: 0.35rem 1rem;
@@ -212,10 +169,8 @@
             background: rgba(0,0,0,0.3);
             border: 1px solid var(--border-glass);
         }
-
         .warning .label { color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
         .safe .label { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }
-
         .truth { 
             font-size: 0.8rem; 
             margin-top: 1.5rem; 
@@ -227,17 +182,12 @@
             align-items: center;
             gap: 0.5rem;
         }
-
         .ml-context {
             font-size: 0.75rem;
             color: var(--text-subtle);
             margin-top: 0.5rem;
             font-style: italic;
         }
-
-        /* ==========================================================================
-           6. GLASSMORPHISM CARDS
-           ========================================================================== */
         .card {
             background: var(--bg-panel);
             backdrop-filter: var(--glass-blur);
@@ -249,12 +199,10 @@
             box-shadow: var(--glass-shadow);
             transition: transform 0.3s ease, border-color 0.3s ease;
         }
-        
         .card:hover {
             transform: translateY(-2px);
             border-color: var(--border-glass-hover);
         }
-
         .section-title { 
             font-size: 1.05rem; 
             font-weight: 600; 
@@ -264,7 +212,6 @@
             align-items: center;
             letter-spacing: -0.01em;
         }
-
         .section-title::before {
             content: '';
             display: inline-block;
@@ -275,21 +222,12 @@
             border-radius: 4px;
             box-shadow: 0 0 8px var(--accent-blue-glow);
         }
-
-        /* ==========================================================================
-           7. DATA GRIDS & METRICS
-           ========================================================================== */
-        /* ==========================================================================
-           8. MODERN SLIDERS
-           ========================================================================== */
         .slider-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem 2.5rem;
         }
-
         .slider-group { display: flex; flex-direction: column; }
-        
         .slider-group label { 
             display: flex; 
             justify-content: space-between; 
@@ -299,7 +237,6 @@
             color: var(--text-muted);
             font-weight: 500;
         }
-
         .slider-group label span { 
             color: #fff; 
             font-weight: 600; 
@@ -309,16 +246,12 @@
             border-radius: 6px;
             border: 1px solid var(--border-glass);
         }
-        
-        /* Custom Webkit Slider Styling */
         input[type=range] {
             width: 100%; 
             -webkit-appearance: none; 
             background: transparent;
         }
-        
         input[type=range]:focus { outline: none; }
-        
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
             height: 6px;
@@ -328,11 +261,9 @@
             border: 1px solid rgba(0,0,0,0.5);
             transition: background 0.2s;
         }
-        
         input[type=range]:hover::-webkit-slider-runnable-track {
             background: rgba(255, 255, 255, 0.12);
         }
-
         input[type=range]::-webkit-slider-thumb {
             height: 18px;
             width: 18px;
@@ -345,21 +276,15 @@
             border: 2px solid var(--accent-blue);
             transition: transform 0.1s, box-shadow 0.2s;
         }
-        
         input[type=range]:active::-webkit-slider-thumb {
             transform: scale(1.15);
             box-shadow: 0 0 15px var(--accent-blue-glow);
         }
-
-        /* ==========================================================================
-           9. BUTTONS & ACTIONS
-           ========================================================================== */
         .btn-row { 
             display: flex; 
             justify-content: flex-end; 
             margin-top: 1.5rem; 
         }
-
         .btn {
             padding: 0.75rem 1.5rem; 
             border: 1px solid rgba(255,255,255,0.1); 
@@ -373,49 +298,37 @@
             gap: 0.5rem;
             font-family: var(--font-stack);
         }
-
         .btn-primary { 
             background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
             color: #fff; 
             box-shadow: 0 2px 10px rgba(37, 99, 235, 0.2), inset 0 1px 0 rgba(255,255,255,0.15);
         }
-
         .btn-primary:hover { 
             transform: translateY(-1px);
             box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255,255,255,0.2);
             filter: brightness(1.1);
         }
-        
         .btn-primary:active {
             transform: translateY(1px);
         }
-
-        /* ==========================================================================
-           10. UTILITIES & ANIMATIONS
-           ========================================================================== */
         .mode-panel { display: none; opacity: 0; }
         .mode-panel.active { display: block; animation: fadeIn 0.4s ease forwards; }
-
         @keyframes fadeIn { 
             from { opacity: 0; } 
             to { opacity: 1; } 
         }
-        
         @keyframes slideDownFade { 
             from { opacity: 0; transform: translateY(-10px); } 
             to { opacity: 1; transform: translateY(0); } 
         }
-
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
             70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
             100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
         }
-
     </style>
 </head>
 <body>
-
 <div class="header">
     <div class="brand">
         <div class="live-dot"></div>
@@ -424,13 +337,10 @@
     <div class="header-title">Server Health & Load Diagnostics</div>
     <div class="badge">v1.0</div>
 </div>
-
 <div class="container">
-
     <div id="resultBanner" class="result-banner">
         <div class="result-content">
             <div class="confidence-label">Model Confidence Output</div>
-            
             <div class="gauge-wrap">
                 <div class="gauge">
                     <svg viewBox="0 0 120 60">
@@ -440,15 +350,12 @@
                     </svg>
                 </div>
             </div>
-            
             <div class="prob" id="probText">—</div>
             <div class="label" id="labelText"></div>
             <div class="ml-context">Prediction based on temporal load dynamics & physical thresholds.</div>
-            
             <div class="truth" id="truthText"></div>
         </div>
     </div>
-
     <div id="sliderPanel" class="mode-panel active">
         <div class="card">
             <div class="section-title">Adjust Environmental Variables</div>
@@ -482,18 +389,12 @@
             </button>
         </div>
     </div>
-
 </div>
-
 <script>
-/* ---- Gauge UI Logic ---- */
 function setGauge(pct) {
-    const arc = 157; // Total arc length for our specific SVG path
+    const arc = 157;
     const fill = document.getElementById('gaugeFill');
     fill.style.strokeDashoffset = arc - (arc * pct);
-    
-    // Premium multi-color interpolation logic for the gauge stroke
-    // Green (< 40%) -> Amber (40-75%) -> Red (> 75%)
     let strokeColor;
     if (pct < 0.4) {
         strokeColor = 'var(--status-safe)';
@@ -502,36 +403,22 @@ function setGauge(pct) {
     } else {
         strokeColor = 'var(--status-critical)';
     }
-    
     fill.style.stroke = strokeColor;
 }
-
-/* ---- Results Display ---- */
 function showResult(stressIndex, isCritical, logHtml) {
     const banner = document.getElementById('resultBanner');
-    
-    // Reset animation
     banner.style.animation = 'none';
-    banner.offsetHeight; // Trigger reflow
+    banner.offsetHeight;
     banner.style.animation = null;
-
     banner.className = 'result-banner ' + (isCritical ? 'warning' : 'safe');
     banner.style.display = 'block';
-    
     document.getElementById('probText').textContent = (stressIndex * 100).toFixed(1) + '%';
-    
-    // Adjust label text based on exact logic
     document.getElementById('labelText').textContent = isCritical
         ? 'CRITICAL THRESHOLD: High overload probability'
         : 'NOMINAL: Operating within safe parameters';
-    
     document.getElementById('truthText').innerHTML = logHtml || '';
-    
-    // Slight delay for smooth gauge animation effect
     setTimeout(() => setGauge(stressIndex), 50);
 }
-
-/* ---- SCENARIO MODE ---- */
 function updateSlider() {
     document.getElementById('cpuVal').textContent = parseFloat(document.getElementById('cpuSlider').value).toFixed(1) + '%';
     document.getElementById('tempVal').textContent = parseFloat(document.getElementById('tempSlider').value).toFixed(1) + '°C';
@@ -539,7 +426,6 @@ function updateSlider() {
     document.getElementById('fanVal').textContent = document.getElementById('fanSlider').value + ' RPM';
     document.getElementById('hourVal').textContent = document.getElementById('hourSlider').value.padStart(2, '0') + ':00';
 }
-
 async function runSimulation() {
     const payload = {
         "CPU_Utilization_%": parseFloat(document.getElementById('cpuSlider').value),
@@ -548,7 +434,6 @@ async function runSimulation() {
         "Avg_Fan_Speed_RPM": parseFloat(document.getElementById('fanSlider').value),
         "hour": parseInt(document.getElementById('hourSlider').value)
     };
-    
     try {
         const res = await fetch('/simulate', {
             method: 'POST',
@@ -556,9 +441,7 @@ async function runSimulation() {
             body: JSON.stringify(payload)
         });
         const data = await res.json();
-        
         showResult(data.overload_probability, data.early_warning, 'Simulated Edge Projection');
-        
     } catch (err) { 
         alert('Simulation Error: ' + err.message); 
     }
